@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitTrack - My Training Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-icon">F</div>
+        <div>
+          <h2>FitTrack</h2>
+          <span>MY TRAINING NOTES</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-btn active" type="button" data-page="home">
+          Home
+        </button>
+        <button class="nav-btn" type="button" data-page="workout">
+          My workouts
+        </button>
+        <button class="nav-btn" type="button" data-page="posture">
+          Posture
+        </button>
+        <button class="nav-btn" type="button" data-page="progress">
+          Progress
+        </button>
+      </nav>
+
+      <button class="nav-btn header-cta" type="button" data-page="workout">
+        Start a workout <span aria-hidden="true">↗</span>
+      </button>
+    </header>
+
+    <main class="main-content">
+      <h1 id="page-heading" class="visually-hidden">Dashboard</h1>
+
+      <section id="home" class="page active">
+        <div class="home-dashboard">
+          <div class="welcome-card">
+            <img
+              class="hero-image"
+              src="assets/fittrack-hero.jpg"
+              alt="Athlete practicing a barbell lift in a gym"
+            >
+            <div class="hero-shade"></div>
+            <div class="hero-copy">
+              <p class="eyebrow light">YOUR TRAINING, YOUR PACE</p>
+              <h2>Show up.<br>Get a little stronger.</h2>
+              <p>Four training days. A simple plan. Room to make it your own.</p>
+              <button class="nav-btn hero-cta" type="button" data-page="workout">
+                Go to my workout <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <div class="hero-note">
+              <span>NO PERFECT DAYS REQUIRED</span>
+              <span>JUST COME BACK TOMORROW</span>
+            </div>
+          </div>
+
+          <div class="home-content">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">A QUICK CHECK-IN</p>
+              <h2>This week, at a glance</h2>
+            </div>
+            <p>Small progress is still progress.</p>
+          </div>
+
+          <div class="overview-grid">
+            <div class="info-card">
+              <div class="info-icon blue">◷</div>
+              <p>LOCAL TIME</p>
+              <h2 id="live-clock">00:00:00</h2>
+              <span id="live-date" class="muted"></span>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon green">✓</div>
+              <p>WORKOUT PROGRESS</p>
+              <h2 id="home-progress">0%</h2>
+              <span class="muted">Exercises completed</span>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon purple">▣</div>
+              <p>WEEKLY ROUTINE</p>
+              <h2>4 Days</h2>
+              <span class="muted">Strength training</span>
+            </div>
+          </div>
+
+          <div class="schedule-layout">
+            <div class="schedule-intro">
+              <p class="eyebrow">THE PLAN</p>
+              <h2>My week,<br>one day at a time.</h2>
+              <p>There’s room for rest days here, too.</p>
+            </div>
+            <div class="schedule-grid">
+              <div class="schedule-item">
+                <span class="day">MON</span>
+                <strong>Upper Body A</strong>
+                <span class="schedule-dot blue-dot">Training</span>
+              </div>
+              <div class="schedule-item">
+                <span class="day">TUE</span>
+                <strong>Lower Body A</strong>
+                <span class="schedule-dot blue-dot">Training</span>
+              </div>
+              <div class="schedule-item rest-day">
+                <span class="day">WED</span>
+                <strong>Rest Day</strong>
+                <span class="schedule-dot grey-dot">Recovery</span>
+              </div>
+              <div class="schedule-item">
+                <span class="day">THU</span>
+                <strong>Upper Body B</strong>
+                <span class="schedule-dot blue-dot">Training</span>
+              </div>
+              <div class="schedule-item">
+                <span class="day">FRI</span>
+                <strong>Lower Body B</strong>
+                <span class="schedule-dot blue-dot">Training</span>
+              </div>
+              <div class="schedule-item rest-day">
+                <span class="day">SAT</span>
+                <strong>Light Mobility</strong>
+                <span class="schedule-dot grey-dot">Recovery</span>
+              </div>
+              <div class="schedule-item rest-day">
+                <span class="day">SUN</span>
+                <strong>Rest Day</strong>
+                <span class="schedule-dot grey-dot">Recovery</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-card">
+            <span>NOTE TO SELF</span>
+            <div>
+              <strong>Good form before more reps.</strong>
+              <p>Warm up for 5–8 minutes, rest between sets and use controlled movements. Stop if an exercise causes pain.</p>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORKOUT -->
+      <section id="workout" class="page">
+        <div class="section-heading">
+          <div>
+            <h2>My Workout Plan</h2>
+            <p>Complete your exercises at your own pace.</p>
+          </div>
+        </div>
+
+        <div id="workout-day-picker" class="workout-day-picker" role="group" aria-label="Choose a workout day"></div>
+
+        <div class="timer-card">
+          <div class="timer-heading">
+            <div>
+              <p class="eyebrow">RECOVERY TIME</p>
+              <h2>Rest Timer</h2>
+              <p>Take a break between your sets.</p>
+            </div>
+            <div class="timer-icon">⏱</div>
+          </div>
+
+          <div id="timer-display" class="timer-display">01:00</div>
+
+          <div class="timer-options">
+            <button class="light-btn" data-seconds="30">30 sec</button>
+            <button class="light-btn selected" data-seconds="60">60 sec</button>
+            <button class="light-btn" data-seconds="90">90 sec</button>
+            <button class="light-btn" data-seconds="120">120 sec</button>
+          </div>
+
+          <div class="timer-buttons">
+            <button id="start-timer" class="primary-btn">▶ Start</button>
+            <button id="pause-timer" class="secondary-btn">Ⅱ Pause</button>
+            <button id="reset-timer" class="secondary-btn">↻ Reset</button>
+          </div>
+
+          <p id="timer-status" class="timer-status">Ready to start!</p>
+        </div>
+
+        <div id="workout-list"></div>
+      </section>
+
+      <!-- POSTURE -->
+      <section id="posture" class="page">
+        <div class="section-heading">
+          <div>
+            <h2>Posture Routine</h2>
+            <p>Gentle exercises to support comfortable posture.</p>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <span>🌿</span>
+          <div>
+            <strong>Take it gently</strong>
+            <p>Move slowly and comfortably. Do not force your shoulders or neck.</p>
+          </div>
+        </div>
+
+        <div id="posture-list"></div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section id="progress" class="page">
+        <div class="section-heading">
+          <div>
+            <h2>My Progress</h2>
+            <p>See how much of your workout plan you've completed.</p>
+          </div>
+        </div>
+
+        <div class="progress-card">
+          <p class="eyebrow">TOTAL WORKOUT COMPLETION</p>
+          <h1 id="progress-count">0 / 20</h1>
+          <div class="progress-track">
+            <div id="progress-bar"></div>
+          </div>
+          <h3 id="progress-percent">0% completed</h3>
+          <p class="muted">Keep going at a comfortable pace.</p>
+        </div>
+
+        <div class="weekly-card">
+          <div class="weekly-heading">
+            <div>
+              <p class="eyebrow">THIS WEEK</p>
+              <h3>Training Days</h3>
+            </div>
+            <strong id="weekly-count">0 / 7</strong>
+          </div>
+          <div id="week-tracker" class="week-tracker"></div>
+        </div>
+
+        <div class="reset-card">
+          <h3>Reset your progress</h3>
+          <p>Untick all completed exercises and training days.</p>
+          <button id="reset-progress" class="danger-btn">Reset All Progress</button>
+        </div>
+      </section>
+
+      <footer>FitTrack · My own little corner of the gym</footer>
+    </main>
+  </div>
+
+  <dialog id="exercise-tutorial" class="tutorial-dialog" aria-labelledby="tutorial-title">
+    <div class="tutorial-dialog-heading">
+      <div>
+        <p class="eyebrow">EXERCISE GUIDE</p>
+        <h2 id="tutorial-title"></h2>
+      </div>
+      <button id="close-tutorial" class="tutorial-close" type="button" aria-label="Close tutorial">×</button>
+    </div>
+    <p id="tutorial-info" class="tutorial-info"></p>
+    <img id="tutorial-picture" class="tutorial-picture" alt="" hidden>
+    <a id="tutorial-video" class="tutorial-video" href="#" target="_blank" rel="noopener noreferrer">
+      Watch a video demo
+    </a>
+    <ol id="tutorial-steps" class="tutorial-steps"></ol>
+    <p class="tutorial-safety">Use a comfortable range of motion and stop if you feel pain.</p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
